@@ -1,0 +1,16 @@
+{
+    "start_date": "2024-01-01",
+    "end_date": "2024-06-30",
+    "symbols": ["AAPL", "MSFT", "GOOGL", "AMZN", "META"],
+    "interval": "day",
+    "initial_capital": 100000.0,
+    "strategy_params": {
+        "strategy_type": "moving_average_crossover",
+        "short_window": 10,
+        "long_window": 30,
+        "stop_loss_pct": 0.05,
+        "take_profit_pct": 0.15,
+        "position_size_pct": 0.2
+    }
+}
+

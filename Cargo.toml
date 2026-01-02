@@ -1,0 +1,44 @@
+[package]
+name = "rust_backtest_engine"
+version = "0.1.0"
+edition = "2021"
+authors = ["AI Trading Systems"]
+description = "High-performance backtesting engine for AI-driven trading strategy optimization"
+license = "MIT"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1.35", features = ["full"] }
+
+# HTTP client for Polygon.io API
+reqwest = { version = "0.11", features = ["json", "blocking"] }
+
+# Serialization/Deserialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Date/Time handling
+chrono = { version = "0.4", features = ["serde"] }
+
+# CSV file handling for caching
+csv = "1.3"
+
+# Environment variable management
+dotenv = "0.15"
+
+# Colored terminal output
+colored = "2.1"
+
+# Additional utilities
+thiserror = "1.0"
+anyhow = "1.0"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[[bin]]
+name = "backtest"
+path = "src/main.rs"
